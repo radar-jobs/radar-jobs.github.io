@@ -275,9 +275,10 @@ def from_jooble():
     plan += [(others[(slot * (calls - eg_pages) + i) % len(others)], 1) for i in range(calls - eg_pages)]
     out = []
     for code, page in plan:
-        body = json.dumps({"keywords": "", "location": COUNTRY[code][1], "page": str(page)}).encode()
+        body = json.dumps({"keywords": "", "location": "", "page": str(page)}).encode()
         try:
-            req = urllib.request.Request("https://jooble.org/api/" + urllib.parse.quote(key), data=body,
+            host = f"{code.lower()}.jooble.org"  # each country has its own Jooble site
+            req = urllib.request.Request(f"https://{host}/api/" + urllib.parse.quote(key), data=body,
                                          headers={"User-Agent": UA, "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=40) as r:
                 d = json.loads(r.read().decode("utf-8"))
@@ -287,6 +288,8 @@ def from_jooble():
         n = 0
         for j in d.get("jobs") or []:
             loc = j.get("location") or ""
+            if re.search(r",\s*[A-Z]{2}$", loc):  # "Egypt, AR" / "Lebanon, PA" = US towns, skip
+                continue
             ctry = country_from_text(loc) or code
             city = loc.split(",")[0].strip() if loc else ""
             item = make(j.get("title"), j.get("company"), ctry, city, [], https(j.get("link")),
@@ -295,7 +298,7 @@ def from_jooble():
             if item:
                 out.append(item)
                 n += 1
-        print(f"Jooble {code} p{page}: {n}")
+        print(f"Jooble {code} p{page}: {n} (of {len(d.get('jobs') or [])}, total {d.get('totalCount')})")
     return out
 
 

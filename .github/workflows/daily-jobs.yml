@@ -24,6 +24,8 @@ jobs:
       - name: Fetch jobs
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
+          JOOBLE_CALLS: "3"
           JSEARCH_CALLS: "5"
           # JSearch (free plan, small quota) runs once a day at 03:00 UTC = 5 AM Cairo; free sources run every sweep
           JSEARCH_HOURS: "3"

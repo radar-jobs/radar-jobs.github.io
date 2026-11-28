@@ -7,6 +7,7 @@ Sources (all free):
      Free RapidAPI plan. Needs secret RAPIDAPI_KEY. Skipped if missing.
   2) Remotive public API   — remote jobs open to MENA / worldwide (no key).
   3) Jobicy public API     — remote jobs open to MENA / EMEA / worldwide (no key).
+  4) Jooble REST API       — free key (no card) from jooble.org/api/about. Needs secret JOOBLE_KEY.
 
 Writes data/jobs.json. Keeps only short facts + link to the original ad
 (no full descriptions are copied). Standard library only.
@@ -250,6 +251,42 @@ def from_jobicy():
     return out
 
 
+# ---------- source 4: Jooble ----------
+def from_jooble():
+    key = os.getenv("JOOBLE_KEY", "").strip()
+    if not key:
+        print("Jooble: no JOOBLE_KEY, skipped")
+        return []
+    calls = int(os.getenv("JOOBLE_CALLS", "3"))
+    day = NOW.timetuple().tm_yday
+    others = [c for c in COUNTRY if c != "EG"]
+    plan = ["EG"] + [others[(day * 3 + NOW.hour // 3 + i) % len(others)] for i in range(max(0, calls - 1))]
+    out = []
+    for code in plan:
+        body = json.dumps({"keywords": "", "location": COUNTRY[code][1], "page": "1"}).encode()
+        try:
+            req = urllib.request.Request("https://jooble.org/api/" + urllib.parse.quote(key), data=body,
+                                         headers={"User-Agent": UA, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                d = json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            print(f"Jooble error for {code}: {e}", file=sys.stderr)
+            continue
+        n = 0
+        for j in d.get("jobs") or []:
+            loc = j.get("location") or ""
+            ctry = country_from_text(loc) or code
+            city = loc.split(",")[0].strip() if loc else ""
+            item = make(j.get("title"), j.get("company"), ctry, city, [], https(j.get("link")),
+                        j.get("source") or "Jooble", j.get("updated"), job_type(j.get("type")),
+                        clean(j.get("snippet"), 300))
+            if item:
+                out.append(item)
+                n += 1
+        print(f"Jooble {code}: {n}")
+    return out
+
+
 def load_old():
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -262,7 +299,7 @@ def load_old():
 
 
 def main():
-    fresh = from_jsearch() + from_remotive() + from_jobicy()
+    fresh = from_jsearch() + from_jooble() + from_remotive() + from_jobicy()
     cutoff = NOW - dt.timedelta(days=KEEP_DAYS)
     merged = {}
     for j in load_old() + fresh:  # fresh overwrites old

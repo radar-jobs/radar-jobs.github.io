@@ -261,6 +261,21 @@ JOOBLE_SITES = ["EG", "SA", "AE", "KW", "QA", "BH", "OM", "MA"]
 def from_jooble():
     keys = {c: os.getenv(f"JOOBLE_KEY_{c}", "").strip() for c in JOOBLE_SITES}
     keys = {c: k for c, k in keys.items() if k}
+    generic = os.getenv("JOOBLE_KEY", "").strip()
+    if generic:  # a key whose country we don't know: find the site that accepts it
+        for c in JOOBLE_SITES:
+            if c in keys:
+                continue
+            try:
+                req = urllib.request.Request(f"https://{c.lower()}.jooble.org/api/" + urllib.parse.quote(generic),
+                                             data=b'{"keywords":"","page":"1"}',
+                                             headers={"User-Agent": UA, "Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=30).read()
+                print(f"Jooble: JOOBLE_KEY works on {c.lower()}.jooble.org")
+                keys[c] = generic
+                break
+            except Exception as e:
+                print(f"Jooble: JOOBLE_KEY not valid on {c.lower()}.jooble.org ({e})")
     if not keys:
         print("Jooble: no country keys (JOOBLE_KEY_EG, ...), skipped")
         return []

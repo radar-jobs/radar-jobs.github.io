@@ -25,6 +25,7 @@ jobs:
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           # Jooble: one free key per country site (100 requests/day each). 8 sweeps x 2 pages = 16/day per country
+          JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
           JOOBLE_KEY_EG: ${{ secrets.JOOBLE_KEY_EG }}
           JOOBLE_KEY_SA: ${{ secrets.JOOBLE_KEY_SA }}
           JOOBLE_KEY_AE: ${{ secrets.JOOBLE_KEY_AE }}

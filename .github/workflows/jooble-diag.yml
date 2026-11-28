@@ -1,0 +1,24 @@
+name: jooble-diag
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          K: ${{ secrets.JOOBLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          k=os.environ["K"]
+          for host,body in [("eg.jooble.org",{"keywords":"accountant","location":"Cairo"}),
+                            ("ae.jooble.org",{"keywords":"accountant","location":"Dubai"}),
+                            ("jooble.org",{"keywords":"accountant","location":"Cairo, Egypt"})]:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(f"https://{host}/api/{k}",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"}),timeout=30)
+                  d=json.loads(r.read()); js=d.get("jobs") or []
+                  print(host,"OK total",d.get("totalCount"),"| sample:",[(j.get("title"),j.get("location")) for j in js[:3]])
+              except Exception as e:
+                  body_txt=getattr(e,"read",lambda:b"")()[:200]
+                  print(host,"ERR",e,body_txt)
+          PY

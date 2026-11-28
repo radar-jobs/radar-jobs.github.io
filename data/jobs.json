@@ -1,0 +1,551 @@
+{
+"updated": "2026-11-28T14:00:00+00:00",
+"count": 32,
+"sample": true,
+"jobs": [
+{
+"id": "2cc21c43e8fc6a08",
+"title": "Senior Flutter Developer",
+"company": "شركة نيل سوفت (مثال)",
+"country": "EG",
+"city": "New Cairo",
+"category": "it",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Senior+Flutter+Developer&location=Egypt",
+"req": [
+"3+ years Flutter & Dart",
+"Experience with REST APIs and Firebase",
+"Published apps on Play Store / App Store"
+]
+},
+{
+"id": "266d901f7e4c3e04",
+"title": "محاسب عام",
+"company": "مجموعة الدلتا التجارية (مثال)",
+"country": "EG",
+"city": "Mansoura",
+"category": "fin",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D9%85%D8%AD%D8%A7%D8%B3%D8%A8+%D8%B9%D8%A7%D9%85",
+"req": [
+"بكالوريوس تجارة",
+"خبرة سنتين على الأقل",
+"إجادة Excel وبرامج المحاسبة"
+]
+},
+{
+"id": "bcc2835a30e65efa",
+"title": "Customer Service Agent – English",
+"company": "Pyramids Contact Center (sample)",
+"country": "EG",
+"city": "6th of October",
+"category": "cs",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=Customer+Service+Agent+%E2%80%93+English",
+"req": [
+"Fluent English (C1)",
+"Fresh grads welcome",
+"Rotational shifts"
+]
+},
+{
+"id": "3fbde78d21425be1",
+"title": "ممرض/ة عناية مركزة",
+"company": "مستشفى الشفاء التخصصي (مثال)",
+"country": "EG",
+"city": "Alexandria",
+"category": "med",
+"type": "full",
+"posted": "2026-11-27T12:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=%D9%85%D9%85%D8%B1%D8%B6%2F%D8%A9+%D8%B9%D9%86%D8%A7%D9%8A%D8%A9+%D9%85%D8%B1%D9%83%D8%B2%D8%A9&location=Egypt",
+"req": [
+"بكالوريوس أو دبلوم تمريض",
+"ترخيص مزاولة المهنة",
+"خبرة في العناية المركزة"
+]
+},
+{
+"id": "0724c87aa7ec5179",
+"title": "Site Civil Engineer",
+"company": "Red Sea Contracting (sample)",
+"country": "EG",
+"city": "Suez",
+"category": "eng",
+"type": "full",
+"posted": "2026-11-27T12:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Site+Civil+Engineer&location=Egypt",
+"req": [
+"B.Sc. Civil Engineering",
+"2–5 years site experience",
+"Knowledge of AutoCAD and Primavera"
+]
+},
+{
+"id": "6b39bae4f6526008",
+"title": "أخصائي موارد بشرية",
+"company": "شركة الأفق للصناعات (مثال)",
+"country": "EG",
+"city": "Suez",
+"category": "hr",
+"type": "full",
+"posted": "2026-11-27T12:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A+%D9%85%D9%88%D8%A7%D8%B1%D8%AF+%D8%A8%D8%B4%D8%B1%D9%8A%D8%A9",
+"req": [
+"خبرة في التوظيف والمرتبات",
+"معرفة بقانون العمل المصري",
+"إجادة Excel"
+]
+},
+{
+"id": "380f97ac7d80c1dd",
+"title": "Digital Marketing Specialist",
+"company": "Cairo Brands Studio (sample)",
+"country": "EG",
+"city": "Cairo",
+"category": "mkt",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Digital+Marketing+Specialist&location=Egypt",
+"req": [
+"Meta & Google Ads experience",
+"Content calendar planning",
+"Arabic & English copywriting"
+]
+},
+{
+"id": "4bca1a0a2a528949",
+"title": "مندوب مبيعات ميداني",
+"company": "شركة الصفوة للأغذية (مثال)",
+"country": "EG",
+"city": "Tanta",
+"category": "sales",
+"type": "full",
+"posted": "2026-11-26T10:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D9%85%D9%86%D8%AF%D9%88%D8%A8+%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA+%D9%85%D9%8A%D8%AF%D8%A7%D9%86%D9%8A",
+"req": [
+"رخصة قيادة سارية",
+"خبرة في توزيع السلع الاستهلاكية",
+"عمولة على المبيعات"
+]
+},
+{
+"id": "a78c0651a3f5c14a",
+"title": "UI/UX Designer",
+"company": "Fintech Startup Cairo (sample)",
+"country": "EG",
+"city": "Cairo",
+"category": "design",
+"type": "remote",
+"posted": "2026-11-26T10:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=UI%2FUX+Designer&location=Egypt",
+"req": [
+"Strong Figma portfolio",
+"Design systems experience",
+"Arabic RTL interfaces"
+]
+},
+{
+"id": "3735b790a6074cbb",
+"title": "مدرس لغة إنجليزية",
+"company": "مدارس المستقبل الدولية (مثال)",
+"country": "EG",
+"city": "Giza",
+"category": "edu",
+"type": "full",
+"posted": "2026-11-25T08:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D9%85%D8%AF%D8%B1%D8%B3+%D9%84%D8%BA%D8%A9+%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
+"req": [
+"ليسانس آداب إنجليزي أو تربية",
+"خبرة تدريس سنتين",
+"مهارات إدارة فصل"
+]
+},
+{
+"id": "48238735205b7bdd",
+"title": "Supply Chain Coordinator",
+"company": "Delta Logistics (sample)",
+"country": "EG",
+"city": "Port Said",
+"category": "log",
+"type": "full",
+"posted": "2026-11-25T08:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Supply+Chain+Coordinator&location=Egypt",
+"req": [
+"B.Sc. Commerce or Engineering",
+"SAP knowledge is a plus",
+"Good English"
+]
+},
+{
+"id": "1512e8b0689c5d0c",
+"title": "Backend Developer (Node.js)",
+"company": "Nile Payments (sample)",
+"country": "EG",
+"city": "Cairo",
+"category": "it",
+"type": "full",
+"posted": "2026-11-24T06:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Backend+Developer+%28Node.js%29&location=Egypt",
+"req": [
+"Node.js, TypeScript, PostgreSQL",
+"Experience with payment systems",
+"Clean code and testing"
+]
+},
+{
+"id": "b943621be4a9ca1c",
+"title": "صيدلي",
+"company": "صيدليات الحياة (مثال)",
+"country": "EG",
+"city": "Ismailia",
+"category": "med",
+"type": "part",
+"posted": "2026-11-24T06:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A",
+"req": [
+"بكالوريوس صيدلة",
+"ترخيص نقابة",
+"شيفت مسائي"
+]
+},
+{
+"id": "79d6bb8d07fcb645",
+"title": "Executive Assistant",
+"company": "Holding Group HQ (sample)",
+"country": "EG",
+"city": "New Cairo",
+"category": "admin",
+"type": "full",
+"posted": "2026-11-23T04:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Executive+Assistant&location=Egypt",
+"req": [
+"Excellent English",
+"MS Office",
+"Calendar & travel management"
+]
+},
+{
+"id": "b61d6109df757b4a",
+"title": "Data Analyst Intern",
+"company": "Cairo Analytics Lab (sample)",
+"country": "EG",
+"city": "Cairo",
+"category": "it",
+"type": "intern",
+"posted": "2026-11-23T04:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Data+Analyst+Intern&location=Egypt",
+"req": [
+"Final-year students or fresh grads",
+"SQL and Excel basics",
+"Power BI is a plus"
+]
+},
+{
+"id": "95d9376122d2a87d",
+"title": "شيف مطبخ شرقي",
+"company": "فندق كورنيش النيل (مثال)",
+"country": "EG",
+"city": "Cairo",
+"category": "hosp",
+"type": "full",
+"posted": "2026-11-22T02:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=%D8%B4%D9%8A%D9%81+%D9%85%D8%B7%D8%A8%D8%AE+%D8%B4%D8%B1%D9%82%D9%8A",
+"req": [
+"خبرة 5 سنين في المطبخ الشرقي",
+"شهادة صحية",
+"العمل بنظام الشيفتات"
+]
+},
+{
+"id": "c878aeb03114b2a8",
+"title": "Maintenance Engineer – HVAC",
+"company": "Suez Industrial Park (sample)",
+"country": "EG",
+"city": "Suez",
+"category": "eng",
+"type": "full",
+"posted": "2026-11-22T02:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Maintenance+Engineer+%E2%80%93+HVAC&location=Egypt",
+"req": [
+"Mechanical Engineering degree",
+"HVAC & chillers experience",
+"Live near Suez"
+]
+},
+{
+"id": "a64730ce667acc91",
+"title": "Graphic Designer",
+"company": "Agency Zamalek (sample)",
+"country": "EG",
+"city": "Cairo",
+"category": "design",
+"type": "contract",
+"posted": "2026-11-21T00:00:00+00:00",
+"source": "Wuzzuf",
+"url": "https://wuzzuf.net/search/jobs/?q=Graphic+Designer",
+"req": [
+"Adobe Illustrator & Photoshop",
+"Arabic typography",
+"Portfolio required"
+]
+},
+{
+"id": "8a81bc2581ae8fca",
+"title": "Real Estate Sales Consultant",
+"company": "New Capital Developments (sample)",
+"country": "EG",
+"city": "New Cairo",
+"category": "sales",
+"type": "full",
+"posted": "2026-11-19T22:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Real+Estate+Sales+Consultant&location=Egypt",
+"req": [
+"Real estate sales experience",
+"Strong negotiation",
+"Car is a plus"
+]
+},
+{
+"id": "4abf32311d0121a1",
+"title": "Accountant – AP/AR",
+"company": "Gulf Retail Co. (sample)",
+"country": "SA",
+"city": "Riyadh",
+"category": "fin",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Accountant+%E2%80%93+AP%2FAR&location=Saudi+Arabia",
+"req": [
+"SOCPA knowledge preferred",
+"Oracle or SAP",
+"3+ years experience"
+]
+},
+{
+"id": "101da61fc1193626",
+"title": "أخصائي تسويق رقمي",
+"company": "شركة نجد للتجارة (مثال)",
+"country": "SA",
+"city": "Jeddah",
+"category": "mkt",
+"type": "full",
+"posted": "2026-11-26T10:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=%D8%A3%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A+%D8%AA%D8%B3%D9%88%D9%8A%D9%82+%D8%B1%D9%82%D9%85%D9%8A&location=Saudi+Arabia",
+"req": [
+"خبرة في حملات سناب وتيك توك",
+"إجادة العربية والإنجليزية",
+"السعودة حسب الأنظمة"
+]
+},
+{
+"id": "8a786d24900b8812",
+"title": "Staff Nurse",
+"company": "Riyadh Medical City (sample)",
+"country": "SA",
+"city": "Riyadh",
+"category": "med",
+"type": "full",
+"posted": "2026-11-25T08:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Staff+Nurse&location=Saudi+Arabia",
+"req": [
+"Saudi Commission license",
+"2+ years hospital experience",
+"BLS certified"
+]
+},
+{
+"id": "d6dfc9c3125262af",
+"title": "Software Engineer – .NET",
+"company": "Emirates Tech Hub (sample)",
+"country": "AE",
+"city": "Dubai",
+"category": "it",
+"type": "full",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Software+Engineer+%E2%80%93+.NET&location=United+Arab+Emirates",
+"req": [
+"C#, .NET Core, Azure",
+"5+ years experience",
+"Microservices"
+]
+},
+{
+"id": "1a7fdd8f8e00828b",
+"title": "Front Desk Agent",
+"company": "Marina Hotel (sample)",
+"country": "AE",
+"city": "Dubai",
+"category": "hosp",
+"type": "full",
+"posted": "2026-11-27T12:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Front+Desk+Agent&location=United+Arab+Emirates",
+"req": [
+"Hotel front office experience",
+"English; Arabic is a plus",
+"Opera PMS"
+]
+},
+{
+"id": "1654ee517bdf3bbb",
+"title": "HR Generalist",
+"company": "Abu Dhabi Holding (sample)",
+"country": "AE",
+"city": "Abu Dhabi",
+"category": "hr",
+"type": "full",
+"posted": "2026-11-24T06:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=HR+Generalist&location=United+Arab+Emirates",
+"req": [
+"CIPD is a plus",
+"UAE labour law",
+"Payroll experience"
+]
+},
+{
+"id": "55f6c27a93e56ce6",
+"title": "Mechanical Engineer",
+"company": "Doha Projects (sample)",
+"country": "QA",
+"city": "Doha",
+"category": "eng",
+"type": "contract",
+"posted": "2026-11-26T10:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Mechanical+Engineer&location=Qatar",
+"req": [
+"B.Sc. Mechanical",
+"MEP experience",
+"Valid Qatar driving licence preferred"
+]
+},
+{
+"id": "a25021f969778ccc",
+"title": "Math Teacher",
+"company": "Kuwait International School (sample)",
+"country": "KW",
+"city": "Kuwait City",
+"category": "edu",
+"type": "full",
+"posted": "2026-11-23T04:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Math+Teacher&location=Kuwait",
+"req": [
+"Teaching license",
+"IGCSE experience",
+"3+ years teaching"
+]
+},
+{
+"id": "578bf547f94630e1",
+"title": "Customer Success Manager",
+"company": "Amman SaaS Co. (sample)",
+"country": "JO",
+"city": "Amman",
+"category": "cs",
+"type": "full",
+"posted": "2026-11-25T08:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Customer+Success+Manager&location=Jordan",
+"req": [
+"B2B SaaS experience",
+"Arabic & English",
+"CRM tools"
+]
+},
+{
+"id": "941ceb13c2785ef4",
+"title": "Logistics Supervisor",
+"company": "Muscat Ports Services (sample)",
+"country": "OM",
+"city": "Muscat",
+"category": "log",
+"type": "full",
+"posted": "2026-11-22T02:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=Logistics+Supervisor&location=Oman",
+"req": [
+"Warehouse management",
+"Team leadership",
+"Oracle WMS"
+]
+},
+{
+"id": "41389919bd96ca8a",
+"title": "Développeur Full Stack",
+"company": "Casablanca Digital (sample)",
+"country": "MA",
+"city": "Casablanca",
+"category": "it",
+"type": "full",
+"posted": "2026-11-24T06:00:00+00:00",
+"source": "LinkedIn",
+"url": "https://www.linkedin.com/jobs/search/?keywords=D%C3%A9veloppeur+Full+Stack&location=Morocco",
+"req": [
+"React & Node.js",
+"Français et anglais",
+"3 ans d’expérience"
+]
+},
+{
+"id": "fd7b4610fdfeb167",
+"title": "Remote Customer Support (Arabic)",
+"company": "Global SaaS (sample)",
+"country": "REMOTE",
+"city": "MENA",
+"category": "cs",
+"type": "remote",
+"posted": "2026-11-28T14:00:00+00:00",
+"source": "Remotive",
+"url": "https://remotive.com/remote-jobs",
+"req": [
+"Native Arabic, fluent English",
+"Zendesk or similar",
+"Flexible hours"
+]
+},
+{
+"id": "80126fd206fb4c79",
+"title": "Remote React Developer",
+"company": "Distributed Team (sample)",
+"country": "REMOTE",
+"city": "Worldwide",
+"category": "it",
+"type": "remote",
+"posted": "2026-11-27T12:00:00+00:00",
+"source": "Jobicy",
+"url": "https://jobicy.com/jobs",
+"req": [
+"React, TypeScript",
+"Async communication",
+"Overlap with GMT+2"
+]
+}
+]
+}

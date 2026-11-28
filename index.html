@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رادار | Radar</title>
+<meta name="description" content="رادار: كل الوظائف المتاحة في مصر والوطن العربي في مكان واحد، بتتحدّث كل يوم.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium, calm, confident — a luxury product launch page for a job radar
+   IDEA: a gold radar instrument on black glass, revealed the way Apple reveals a product
+   PICTURE: large gold radar with a slow sweep; country blips you tap to filter; it scales as you scroll
+   COLOUR and TYPE: black #0a0a0b ground, champagne gold gradient, warm white ink; Reem Kufi display + IBM Plex Sans Arabic body
+   LAYOUT: glass nav → centred hero (title, search, radar) → sticky word reveal → 3 steps → jobs → join with big counter → footer */
+:root{color-scheme:dark;
+--bg:#0a0a0b;--panel:#121214;--panel2:#18181b;--line:#26262b;--ink:#f5f2ea;--mute:#a39e93;
+--gold:#d6b46a;--gold2:#f3dea0;--g:linear-gradient(120deg,#f6e4a6 0%,#d6b46a 38%,#a9823a 70%,#f0d78c 100%);
+--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit}
+.wrap{max-width:1200px;margin-inline:auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gold{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.display{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--gold);border:1px solid #d6b46a44;border-radius:999px;padding:6px 14px;background:#d6b46a0d}
+
+.nav{position:sticky;top:0;z-index:20;background:#0a0a0bb8;backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid #ffffff10}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin-inline:auto;padding:10px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px}
+.logo svg{width:32px;height:32px}
+.links{display:flex;align-items:center;gap:4px}
+.links a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 12px;border-radius:10px;transition:color .3s}
+.links a:hover{color:var(--ink)}
+.lang{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d6b46a66;background:transparent;color:var(--gold2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s}
+.lang:hover{background:var(--gold);color:#0a0a0b}
+
+.hero{position:relative;text-align:center;padding-bottom:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(50% 45% at 50% 55%,#d6b46a1f,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.12;margin:18px 0 18px;text-wrap:balance;max-width:14em}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:36em;margin:0 0 30px}
+.search{display:flex;gap:8px;width:min(640px,100%);background:#ffffff0a;border:1px solid #ffffff1a;border-radius:18px;padding:7px;transition:border-color .3s,box-shadow .3s}
+.search:focus-within{border-color:#d6b46a99;box-shadow:0 0 0 6px #d6b46a14}
+.search .ic{margin:auto 12px;color:var(--mute)}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font-size:16px;min-height:48px;padding:0}
+.search input::placeholder{color:#8a857b}
+.search input:focus{outline:none}
+.btn{min-height:48px;padding:0 24px;border:0;border-radius:13px;background:var(--g);background-size:160% 100%;color:#0a0a0b;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-position .6s var(--ease),transform .3s var(--ease)}
+.btn:hover{background-position:100% 0;transform:translateY(-1px)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:12px clamp(28px,5vw,64px);margin:34px 0 10px}
+.stats div{display:flex;flex-direction:column;align-items:center}
+.stats b{font-family:"Reem Kufi",sans-serif;font-size:clamp(30px,3.4vw,40px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:var(--mute)}
+.stage{width:min(620px,100%);margin-top:clamp(20px,4vw,40px);will-change:transform}
+.radar{position:relative;aspect-ratio:1;width:100%}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.sweep{transform-origin:200px 200px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blip{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);cursor:pointer;padding:4px;min-width:44px;min-height:44px;justify-content:center;opacity:0;transition:opacity .8s var(--ease)}
+.in-view .blip{opacity:1}
+.blip i{width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 5px #d6b46a2e,0 0 22px #f3dea0}
+.blip span{font-size:13px;background:#0a0a0bcc;border:1px solid #d6b46a55;padding:2px 10px;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+.blip:hover span,.blip.on span{background:var(--gold);color:#0a0a0b;border-color:var(--gold)}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.show{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.job.rv.show{transition:opacity 1s var(--ease),transform .5s var(--ease),border-color .5s,box-shadow .5s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.sweep{animation:none}.blip{opacity:1}}
+
+.words{height:240vh;position:relative}
+.words .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:0 max(5vw,18px);text-align:center}
+.words p{margin:0;font-size:clamp(34px,6vw,84px);line-height:1.2;max-width:12em}
+.words span{color:#ffffff1f;transition:color .5s var(--ease)}
+.words span.lit{color:var(--ink)}.words span.lit.g{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px}
+.step .ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#d6b46a14;border:1px solid #d6b46a40;color:var(--gold2);margin-bottom:18px}
+.step .ico .ic{width:24px;height:24px}
+.step h3{font-size:21px;margin:0 0 6px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+h2{font-size:clamp(30px,4.2vw,52px);line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--mute);margin:12px 0 0;max-width:36em}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.count{color:var(--gold);font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap;transition:all .3s var(--ease)}
+.chip b{font-weight:500;color:var(--mute);margin-inline-start:6px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:#d6b46a77}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#0a0a0b}.chip.on b{color:#0a0a0b99}
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.bar label,.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+select,.field{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:0 14px;background:var(--panel);color:var(--ink);font-size:16px;width:100%;transition:border-color .3s}
+select:hover,.field:hover{border-color:#3a3a40}
+select:focus,.field:focus{outline:none;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.job{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.job:hover{transform:translateY(-4px);border-color:#d6b46a66;box-shadow:0 24px 50px -20px #000,0 0 0 1px #d6b46a22}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta .ic{width:15px;height:15px}
+.src{color:var(--gold2);border:1px solid #d6b46a40;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.job h3{font-size:19px;line-height:1.4;margin:0;font-weight:600}
+.facts{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts .ic{width:16px;height:16px;color:var(--gold)}
+.req{margin:0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px;color:#cfcac0;display:grid;gap:5px}
+.req li{display:flex;gap:8px;align-items:flex-start}
+.req .ic{width:16px;height:16px;color:var(--gold);margin-top:4px}
+.apply{margin-top:auto;min-height:46px;border-radius:13px;border:1px solid #d6b46a66;color:var(--gold2);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .4s var(--ease)}
+.apply:hover{background:var(--gold);color:#0a0a0b;border-color:var(--gold)}
+.apply .ic{width:17px;height:17px}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.empty{padding:48px;text-align:center;border:1px dashed var(--line);border-radius:22px;color:var(--mute)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.ghost{min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s}
+.ghost:hover{border-color:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0;text-align:center}
+
+.join{position:relative;overflow:hidden}
+.join::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:90%;background:radial-gradient(50% 50% at 50% 50%,#d6b46a18,transparent 70%);pointer-events:none}
+.join .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.counter{font-family:"Reem Kufi",sans-serif;font-size:clamp(72px,12vw,150px);line-height:1;margin:18px 0 8px;font-variant-numeric:tabular-nums}
+.form{display:grid;gap:14px;background:#121214cc;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(10px)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:14px!important}
+.check input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--gold)}
+.msg{min-height:1.5em;font-size:15px;margin:0;display:flex;align-items:center;gap:8px}
+.msg.ok{color:#9fe0b4}.msg.err{color:#ff9b85}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h4{margin:0 0 10px;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
+footer h4 .ic{color:var(--gold);width:18px;height:18px}
+footer p{margin:0 0 6px}
+.copy{max-width:1200px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+
+@media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.join .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.links a{display:none}.row2{grid-template-columns:1fr}.search{flex-wrap:wrap}.search input{flex-basis:60%}.search .btn{width:100%}.words{height:200vh}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18.5 5.5"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4.3L4 8M4 4v4h4M4 13a8 8 0 0 0 14.7 4.3L20 16M20 20v-4h-4"/></symbol>
+</svg>
+
+<nav class="nav">
+  <div class="in">
+    <a class="logo display" href="#top" aria-label="Radar">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4a6"/><stop offset=".5" stop-color="#d6b46a"/><stop offset="1" stop-color="#8f6c2c"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="none" stroke="url(#lg)" stroke-opacity=".55" stroke-width="1.5"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="url(#lg)" fill-opacity=".35"/><circle cx="28" cy="11.5" r="2.6" fill="#f3dea0"/></svg>
+      <span class="gold" data-t="brand">رادار</span>
+    </a>
+    <div class="links">
+      <a href="#how" data-t="navHow">إزاي بيشتغل</a>
+      <a href="#jobs" data-t="navJobs">الوظائف</a>
+      <a href="#join" data-t="navJoin">سجّل</a>
+      <button class="lang" id="lang" type="button"><svg class="ic"><use href="#i-globe"/></svg><span id="langTxt">English</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <span class="eyebrow rv"><svg class="ic" style="width:16px;height:16px"><use href="#i-refresh"/></svg><span data-t="eyebrow">بيتحدّث كل يوم الساعة 6 الصبح</span></span>
+    <h1 class="display rv d1"><span data-t="h1a">كل وظايف الوطن العربي.</span> <span class="gold" data-t="h1b">على رادار واحد.</span></h1>
+    <p class="lead rv d2" data-t="lead">من LinkedIn ومواقع التوظيف وإعلانات الشركات في مصر والخليج والمغرب العربي، متقسمة بالمجال والبلد، بشروطها ومكانها ولينك التقديم.</p>
+    <form class="search rv d3" id="heroSearch" role="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="q" type="search" autocomplete="off" data-tp="qPh" placeholder="محاسب، مهندس مدني، Flutter…">
+      <button class="btn" type="submit" data-t="find">دوّر</button>
+    </form>
+    <div class="stats rv d3" aria-live="polite">
+      <div><b class="gold" id="sJobs" data-n="0">0</b><span data-t="sJobs">وظيفة متاحة</span></div>
+      <div><b class="gold" id="sNew" data-n="0">0</b><span data-t="sNew">نزلت النهارده</span></div>
+      <div><b class="gold" id="sCountries" data-n="0">0</b><span data-t="sCountries">دولة</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="radar" id="radar">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <radialGradient id="disc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1d1a12"/><stop offset=".7" stop-color="#0f0e0b"/><stop offset="1" stop-color="#070707"/></radialGradient>
+            <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4a6"/><stop offset=".45" stop-color="#d6b46a"/><stop offset=".75" stop-color="#7d5e25"/><stop offset="1" stop-color="#f0d78c"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d6b46a" stop-opacity="0"/><stop offset="1" stop-color="#f3dea0" stop-opacity=".42"/></linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="194" fill="url(#disc)"/>
+          <g fill="none" stroke="#d6b46a" stroke-opacity=".18">
+            <circle cx="200" cy="200" r="48"/><circle cx="200" cy="200" r="96"/><circle cx="200" cy="200" r="144"/>
+            <path d="M6 200H394M200 6V394"/>
+          </g>
+          <g stroke="#d6b46a" stroke-opacity=".35"><path d="M200 6v8M200 386v8M6 200h8M386 200h8"/></g>
+          <circle cx="200" cy="200" r="194" fill="none" stroke="url(#ring)" stroke-width="2.5"/>
+          <g class="sweep"><path d="M200 200 L200 6 A194 194 0 0 1 368 103 Z" fill="url(#beam)"/><path d="M200 200 L368 103" stroke="#f3dea0" stroke-opacity=".9" stroke-width="1.5"/></g>
+          <circle cx="200" cy="200" r="5" fill="#f3dea0"/>
+        </svg>
+        <div id="blips"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="words" id="words" aria-label="Radar">
+  <div class="pin"><p class="display" id="wordsP"></p></div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2 class="display rv" data-t="howT">إزاي رادار بيشتغل</h2>
+    <p class="sub rv d1" data-t="howS">تلات خطوات بتحصل كل يوم من غير ما تعمل أي حاجة.</p>
+    <div class="steps">
+      <div class="step rv"><div class="ico"><svg class="ic"><use href="#i-radar"/></svg></div><h3 data-t="s1t">بيلف على المصادر</h3><p data-t="s1p">كل يوم الصبح بيجمع الإعلانات الجديدة من LinkedIn ومواقع التوظيف وصفحات الشركات.</p></div>
+      <div class="step rv d1"><div class="ico"><svg class="ic"><use href="#i-layers"/></svg></div><h3 data-t="s2t">بيرتّبها ويقسّمها</h3><p data-t="s2p">بيشيل المكرر، ويقسّم كل وظيفة بالبلد والمدينة والمجال ونوع الشغل.</p></div>
+      <div class="step rv d2"><div class="ico"><svg class="ic"><use href="#i-arrow"/></svg></div><h3 data-t="s3t">ويوصّلك للمصدر</h3><p data-t="s3p">تختار الوظيفة، تشوف أهم الشروط، وتقدّم من الإعلان الأصلي على طول.</p></div>
+    </div>
+  </div>
+</section>
+
+<main class="band" id="jobs" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="display" data-t="jobsTitle">الوظايف المتاحة دلوقتي</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips rv" id="chips" role="group" aria-label="Countries"></div>
+    <div class="bar rv">
+      <label><span data-t="fCat">المجال</span><select id="fCat"></select></label>
+      <label><span data-t="fCity">المدينة</span><select id="fCity"></select></label>
+      <label><span data-t="fType">نوع الشغل</span><select id="fType"></select></label>
+      <label><span data-t="fSort">الترتيب</span><select id="fSort"></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="ghost" id="more" type="button" data-t="more">اعرض أكتر</button></div>
+    <p class="note" id="sampleNote" hidden data-t="sample">دي بيانات تجريبية لحد أول تحديث أوتوماتيك.</p>
+  </div>
+</main>
+
+<section class="join band" id="join">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow"><svg class="ic" style="width:16px;height:16px"><use href="#i-bell"/></svg><span data-t="joinEy">النشرة جاية قريب</span></span>
+      <p class="counter gold" id="counter">0</p>
+      <h2 class="display" data-t="joinTitle">شخص سبقوك على الرادار</h2>
+      <p class="sub" data-t="joinSub">سجّل وقولنا مجالك وبلدك، وأول ما النشرة تبدأ هيوصلك الجديد في مجالك على الإيميل.</p>
+    </div>
+    <form class="form rv d1" id="joinForm" novalidate>
+      <label><span data-t="name">الاسم</span><input class="field" id="jName" maxlength="80" autocomplete="name" required></label>
+      <label><span data-t="email">الإيميل</span><input class="field" id="jEmail" type="email" maxlength="160" autocomplete="email" required dir="ltr"></label>
+      <div class="row2">
+        <label><span data-t="country">بلدك</span><select id="jCountry"></select></label>
+        <label><span data-t="field">مجالك</span><select id="jCat"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="jOk" required><span data-t="consent">موافق إن رادار يبعتلي وظايف على الإيميل، وأقدر ألغي في أي وقت.</span></label>
+      <button class="btn" type="submit"><span data-t="joinBtn">سجّلني على الرادار</span></button>
+      <p class="msg" id="jMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:56px 28px">
+  <div class="wrap">
+    <div><h4><svg class="ic"><use href="#i-radar"/></svg><span data-t="brand">رادار</span></h4><p data-t="fAbout">بيجمع إعلانات التوظيف من مصادر عامة ويحوّلك للإعلان الأصلي. التقديم دايمًا بيكون من المصدر.</p></div>
+    <div><h4><svg class="ic"><use href="#i-clock"/></svg><span data-t="fUpd">آخر تحديث</span></h4><p id="updated">—</p><p data-t="fDaily">بيتحدّث أوتوماتيك كل يوم الساعة 6 الصبح بتوقيت القاهرة.</p></div>
+    <div><h4><svg class="ic"><use href="#i-shield"/></svg><span data-t="fSafe">خلّي بالك</span></h4><p data-t="fSafeTxt">مفيش شركة محترمة بتطلب منك فلوس عشان توظّفك. لو حد طلب، بلّغ عن الإعلان ومتدفعش.</p></div>
+  </div>
+  <div class="copy" id="copy">© Radar</div>
+</footer>
+
+<script>
+{
+const T={
+ar:{brand:"رادار",navHow:"إزاي بيشتغل",navJobs:"الوظائف",navJoin:"سجّل",eyebrow:"بيتحدّث كل يوم الساعة 6 الصبح",h1a:"كل وظايف الوطن العربي.",h1b:"على رادار واحد.",lead:"من LinkedIn ومواقع التوظيف وإعلانات الشركات في مصر والخليج والمغرب العربي، متقسمة بالمجال والبلد، بشروطها ومكانها ولينك التقديم.",qPh:"محاسب، مهندس مدني، Flutter…",find:"دوّر",sJobs:"وظيفة متاحة",sNew:"نزلت النهارده",sCountries:"دولة",
+words:[["كل",0],["يوم.",1],["كل",0],["بلد.",1],["كل",0],["مجال.",1],["وإنت",0],["بس",0],["تقدّم.",1]],
+howT:"إزاي رادار بيشتغل",howS:"تلات خطوات بتحصل كل يوم من غير ما تعمل أي حاجة.",s1t:"بيلف على المصادر",s1p:"كل يوم الصبح بيجمع الإعلانات الجديدة من LinkedIn ومواقع التوظيف وصفحات الشركات.",s2t:"بيرتّبها ويقسّمها",s2p:"بيشيل المكرر، ويقسّم كل وظيفة بالبلد والمدينة والمجال ونوع الشغل.",s3t:"ويوصّلك للمصدر",s3p:"تختار الوظيفة، تشوف أهم الشروط، وتقدّم من الإعلان الأصلي على طول.",
+jobsTitle:"الوظايف المتاحة دلوقتي",fCat:"المجال",fCity:"المدينة",fType:"نوع الشغل",fSort:"الترتيب",more:"اعرض أكتر",sample:"دي بيانات تجريبية لحد أول تحديث أوتوماتيك.",joinEy:"النشرة جاية قريب",joinTitle:"شخص سبقوك على الرادار",joinSub:"سجّل وقولنا مجالك وبلدك، وأول ما النشرة تبدأ هيوصلك الجديد في مجالك على الإيميل.",name:"الاسم",email:"الإيميل",country:"بلدك",field:"مجالك",consent:"موافق إن رادار يبعتلي وظايف على الإيميل، وأقدر ألغي في أي وقت.",joinBtn:"سجّلني على الرادار",fAbout:"بيجمع إعلانات التوظيف من مصادر عامة ويحوّلك للإعلان الأصلي. التقديم دايمًا بيكون من المصدر.",fUpd:"آخر تحديث",fDaily:"بيتحدّث أوتوماتيك كل يوم الساعة 6 الصبح بتوقيت القاهرة.",fSafe:"خلّي بالك",fSafeTxt:"مفيش شركة محترمة بتطلب منك فلوس عشان توظّفك. لو حد طلب، بلّغ عن الإعلان ومتدفعش.",
+all:"الكل",allC:"كل الدول",allCity:"كل المدن",newest:"الأحدث",az:"حسب الاسم",apply:"قدّم من المصدر",found:n=>`${n} وظيفة`,none:"مفيش نتايج بالفلاتر دي. جرّب تشيل فلتر أو تكتب كلمة تانية.",today:"النهارده",ago:d=>d===1?"امبارح":d===2?"من يومين":d<11?`من ${d} أيام`:`من ${d} يوم`,
+okMsg:"تمام! اتسجّلت في رادار.",dup:"الإيميل ده متسجّل قبل كده.",bad:"اكتب اسمك وإيميل صحيح ووافق على الشرط.",fail:"حصلت مشكلة، جرّب تاني كمان شوية.",demo:"اتسجّلت (وضع تجريبي: التسجيل الحقيقي هيشتغل بعد ربط Supabase).",lang:"English",
+types:{full:"دوام كامل",part:"دوام جزئي",remote:"عن بُعد",contract:"عقد / فريلانس",intern:"تدريب"}},
+en:{brand:"Radar",navHow:"How it works",navJobs:"Jobs",navJoin:"Join",eyebrow:"Updated every day at 6 AM",h1a:"Every job in the Arab world.",h1b:"On one radar.",lead:"From LinkedIn, job boards and company ads across Egypt, the Gulf and North Africa — sorted by field and country, with requirements, location and the apply link.",qPh:"Accountant, civil engineer, Flutter…",find:"Search",sJobs:"open jobs",sNew:"posted today",sCountries:"countries",
+words:[["Every",0],["day.",1],["Every",0],["country.",1],["Every",0],["field.",1],["You",0],["just",0],["apply.",1]],
+howT:"How Radar works",howS:"Three steps that happen every day, without you lifting a finger.",s1t:"It sweeps the sources",s1p:"Every morning it collects new ads from LinkedIn, job boards and company career pages.",s2t:"It sorts and organises",s2p:"Duplicates removed; every job tagged by country, city, field and job type.",s3t:"It takes you to the source",s3p:"Pick a job, see the key requirements, and apply on the original listing.",
+jobsTitle:"Open jobs right now",fCat:"Field",fCity:"City",fType:"Job type",fSort:"Sort",more:"Show more",sample:"Sample data until the first automatic update.",joinEy:"Newsletter coming soon",joinTitle:"people are already on the radar",joinSub:"Tell us your field and country. Once the newsletter starts, new openings in your field land in your inbox.",name:"Name",email:"Email",country:"Your country",field:"Your field",consent:"I agree to receive job emails from Radar and can unsubscribe anytime.",joinBtn:"Put me on the radar",fAbout:"Radar collects job ads from public sources and sends you to the original listing. Always apply at the source.",fUpd:"Last update",fDaily:"Updates automatically every day at 6 AM Cairo time.",fSafe:"Stay safe",fSafeTxt:"No legitimate employer asks you to pay to get hired. If someone does, report the ad and don't pay.",
+all:"All",allC:"All countries",allCity:"All cities",newest:"Newest",az:"By title",apply:"Apply at source",found:n=>`${n} jobs`,none:"No results with these filters. Remove a filter or try another word.",today:"Today",ago:d=>d===1?"Yesterday":`${d} days ago`,
+okMsg:"Done! You're on the radar.",dup:"This email is already registered.",bad:"Enter your name, a valid email and tick the consent box.",fail:"Something went wrong, please try again shortly.",demo:"Registered (demo mode: real sign-ups start once Supabase is connected).",lang:"العربية",
+types:{full:"Full-time",part:"Part-time",remote:"Remote",contract:"Contract / Freelance",intern:"Internship"}}};
+const COUNTRIES={EG:["مصر","Egypt"],SA:["السعودية","Saudi Arabia"],AE:["الإمارات","UAE"],KW:["الكويت","Kuwait"],QA:["قطر","Qatar"],BH:["البحرين","Bahrain"],OM:["عُمان","Oman"],JO:["الأردن","Jordan"],LB:["لبنان","Lebanon"],IQ:["العراق","Iraq"],MA:["المغرب","Morocco"],TN:["تونس","Tunisia"],DZ:["الجزائر","Algeria"],LY:["ليبيا","Libya"],SD:["السودان","Sudan"],PS:["فلسطين","Palestine"],REMOTE:["عن بُعد","Remote"]};
+const CATS={it:["برمجة وتكنولوجيا","Software & IT"],eng:["هندسة","Engineering"],med:["طب وتمريض وصيدلة","Healthcare"],sales:["مبيعات","Sales"],mkt:["تسويق وميديا","Marketing & Media"],fin:["محاسبة ومالية","Accounting & Finance"],hr:["موارد بشرية","HR"],edu:["تعليم وتدريب","Education"],admin:["إدارة وسكرتارية","Admin"],cs:["خدمة عملاء وكول سنتر","Customer Service"],design:["تصميم","Design"],log:["لوجستيات ومشتريات","Logistics & Supply"],hosp:["فنادق ومطاعم","Hospitality"],other:["أخرى","Other"]};
+const BLIP_POS=[[50,24],[77,40],[25,55],[67,73],[37,82],[24,30],[82,62]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u||""))?u:"#";
+const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang=store.get("radar-lang")||((navigator.language||"ar").startsWith("ar")?"ar":"en");
+let JOBS=[],META={},shown=24;
+const st={country:"EG",cat:"",city:"",type:"",sort:"new",q:""};
+const L=()=>T[lang];const li=()=>lang==="ar"?0:1;
+const cName=c=>(COUNTRIES[c]||[c,c])[li()];
+const catName=c=>(CATS[c]||CATS.other)[li()];
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const days=d=>Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/864e5));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+const watch=()=>document.querySelectorAll(".rv:not(.show)").forEach(el=>io.observe(el));
+const radarIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$("radar").classList.add("in-view")}),{threshold:.2});
+radarIO.observe($("radar"));
+
+function countTo(el,n){
+  if(RM){el.textContent=fmt(n);el.dataset.n=n;return}
+  const from=Number(el.dataset.n||0),t0=performance.now(),dur=1200;el.dataset.n=n;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(from+(n-from)*e));if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+function applyLang(){
+  const h=document.documentElement;h.lang=lang;h.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=L()[e.dataset.t];if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=L()[e.dataset.tp]);
+  $("langTxt").textContent=L().lang;
+  document.title=lang==="ar"?"رادار | وظايف مصر والوطن العربي":"Radar | Jobs in Egypt & the Arab world";
+  $("wordsP").innerHTML=L().words.map(([w,g])=>`<span class="${g?"g":""}">${esc(w)}</span>`).join(" ");
+  $("copy").textContent=`© ${new Date().getFullYear()} ${L().brand}`;
+  buildSelects();renderAll();onScroll();
+}
+function opts(sel,list,val){sel.innerHTML=list.map(([v,t])=>`<option value="${esc(v)}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}
+function inCountry(){return JOBS.filter(j=>!st.country||j.country===st.country)}
+function buildSelects(){
+  const base=inCountry();const cc={};base.forEach(j=>cc[j.category]=(cc[j.category]||0)+1);
+  opts($("fCat"),[["",L().all],...Object.keys(CATS).filter(k=>cc[k]).map(k=>[k,`${catName(k)} (${fmt(cc[k])})`])],st.cat);
+  const cities=[...new Set(base.map(j=>j.city).filter(Boolean))].sort();
+  if(st.city&&!cities.includes(st.city))st.city="";
+  opts($("fCity"),[["",L().allCity],...cities.map(c=>[c,c])],st.city);
+  opts($("fType"),[["",L().all],...Object.entries(L().types)],st.type);
+  opts($("fSort"),[["new",L().newest],["az",L().az]],st.sort);
+  opts($("jCountry"),Object.keys(COUNTRIES).filter(k=>k!=="REMOTE").map(k=>[k,cName(k)]),$("jCountry").value||"EG");
+  opts($("jCat"),Object.keys(CATS).map(k=>[k,catName(k)]),$("jCat").value||"it");
+}
+function filtered(){
+  const q=st.q.trim().toLowerCase();
+  let r=JOBS.filter(j=>(!st.country||j.country===st.country)&&(!st.cat||j.category===st.cat)&&(!st.city||j.city===st.city)&&(!st.type||j.type===st.type)&&(!q||[j.title,j.company,j.city,(j.req||[]).join(" ")].join(" ").toLowerCase().includes(q)));
+  r.sort(st.sort==="az"?(a,b)=>a.title.localeCompare(b.title):(a,b)=>new Date(b.posted)-new Date(a.posted));
+  return r;
+}
+function renderChips(){
+  const cc={};JOBS.forEach(j=>cc[j.country]=(cc[j.country]||0)+1);
+  const keys=Object.keys(COUNTRIES).filter(k=>cc[k]).sort((a,b)=>a==="EG"?-1:b==="EG"?1:cc[b]-cc[a]);
+  $("chips").innerHTML=[["",L().allC,JOBS.length],...keys.map(k=>[k,cName(k),cc[k]])].map(([k,n,c])=>`<button type="button" class="chip${st.country===k?" on":""}" data-c="${esc(k)}" aria-pressed="${st.country===k}">${esc(n)}<b>${fmt(c)}</b></button>`).join("");
+  const top=keys.filter(k=>k!=="REMOTE").slice(0,BLIP_POS.length);
+  $("blips").innerHTML=top.map((k,i)=>`<button type="button" class="blip${st.country===k?" on":""}" data-c="${esc(k)}" style="left:${BLIP_POS[i][0]}%;top:${BLIP_POS[i][1]}%;transition-delay:${.2+i*.15}s"><i></i><span>${esc(cName(k))} · ${fmt(cc[k])}</span></button>`).join("");
+}
+function card(j,i){
+  const d=days(j.posted);
+  const req=(j.req||[]).slice(0,3).map(x=>`<li>${ic("check")}<span>${esc(x)}</span></li>`).join("");
+  return `<article class="job rv${i%3?" d"+(i%3):""}"><div class="meta"><span class="src">${esc(j.source)}</span><span>${ic("clock")}${esc(d===0?L().today:L().ago(d))}</span></div>
+<h3>${esc(j.title)}</h3>
+<div class="facts"><span>${ic("building")}${esc(j.company)}</span><span>${ic("pin")}${esc([j.city,cName(j.country)].filter(Boolean).join("، "))}</span><span>${ic("brief")}${esc([catName(j.category),L().types[j.type]].filter(Boolean).join(" · "))}</span></div>
+${req?`<ul class="req">${req}</ul>`:""}
+<a class="apply" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener nofollow">${esc(L().apply)}<svg class="ic flip"><use href="#i-arrow"/></svg></a></article>`;
+}
+function renderJobs(){
+  const r=filtered();$("count").textContent=L().found(fmt(r.length));
+  $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty">${esc(L().none)}</div>`;
+  $("more").parentElement.hidden=r.length<=shown;watch();
+}
+function renderStats(){
+  countTo($("sJobs"),JOBS.length);
+  countTo($("sNew"),JOBS.filter(j=>days(j.posted)===0).length);
+  countTo($("sCountries"),new Set(JOBS.map(j=>j.country).filter(c=>c!=="REMOTE")).size);
+  if(META.updated)$("updated").textContent=new Date(META.updated).toLocaleString(lang==="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"});
+  $("sampleNote").hidden=!META.sample;
+}
+function renderAll(){renderChips();renderJobs();renderStats()}
+
+let ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;const vh=innerHeight;
+    if(!RM){
+      const r=$("stage").getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));
+      $("stage").style.transform=`scale(${(0.9+p*0.2).toFixed(3)})`;
+    }
+    const w=$("words").getBoundingClientRect();const prog=Math.min(1,Math.max(0,-w.top/(w.height-vh)));
+    const sp=$("wordsP").children;const lit=RM?sp.length:Math.round(prog*sp.length*1.15);
+    for(let i=0;i<sp.length;i++)sp[i].classList.toggle("lit",i<lit);
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-c]");if(!b)return;
+  st.country=b.dataset.c;st.cat="";st.city="";shown=24;buildSelects();renderAll();
+  if(b.classList.contains("blip"))$("jobs").scrollIntoView({behavior:RM?"auto":"smooth"});
+});
+["fCat","fCity","fType","fSort"].forEach(id=>$(id).addEventListener("change",e=>{st[{fCat:"cat",fCity:"city",fType:"type",fSort:"sort"}[id]]=e.target.value;shown=24;renderJobs()}));
+$("q").addEventListener("input",e=>{st.q=e.target.value;shown=24;renderJobs()});
+$("heroSearch").addEventListener("submit",e=>{e.preventDefault();st.q=$("q").value;st.country="";shown=24;buildSelects();renderAll();$("jobs").scrollIntoView({behavior:RM?"auto":"smooth"})});
+$("more").addEventListener("click",()=>{shown+=24;renderJobs()});
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";store.set("radar-lang",lang);applyLang()});
+
+const CFG=window.RADAR_CONFIG||{};const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey;
+const sbH=()=>({"apikey":CFG.supabaseAnonKey,"Authorization":"Bearer "+CFG.supabaseAnonKey,"Content-Type":"application/json"});
+let demoCount=Number(store.get("radar-demo-count")||0);
+const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadCount();cIO.disconnect()}}),{threshold:.4});cIO.observe($("counter"));
+async function loadCount(){
+  if(!SB){countTo($("counter"),(CFG.demoBase||0)+demoCount);return}
+  try{const r=await fetch(CFG.supabaseUrl+"/rest/v1/rpc/subscriber_count",{method:"POST",headers:sbH(),body:"{}"});if(r.ok)countTo($("counter"),await r.json())}catch(e){}
+}
+function say(t,ok){const m=$("jMsg");m.className="msg "+(ok?"ok":"err");m.innerHTML=(ok?ic("check"):"")+`<span>${esc(t)}</span>`}
+$("joinForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("jName").value.trim(),email=$("jEmail").value.trim().toLowerCase();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!$("jOk").checked){say(L().bad,false);return}
+  const row={name,email,country:$("jCountry").value,interest:$("jCat").value,lang};
+  if(!SB){demoCount++;store.set("radar-demo-count",demoCount);loadCount();say(L().demo,true);e.target.reset();return}
+  try{
+    const r=await fetch(CFG.supabaseUrl+"/rest/v1/subscribers",{method:"POST",headers:{...sbH(),"Prefer":"return=minimal"},body:JSON.stringify(row)});
+    if(r.status===409){say(L().dup,false);return}
+    if(!r.ok)throw 0;
+    say(L().okMsg,true);e.target.reset();loadCount();
+  }catch(err){say(L().fail,false)}
+});
+
+watch();
+fetch("data/jobs.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{JOBS=d.jobs||[];META=d;applyLang()}).catch(()=>applyLang());
+applyLang();
+}
+</script>
+</body>
+</html>

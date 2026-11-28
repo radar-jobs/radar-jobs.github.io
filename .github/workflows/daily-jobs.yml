@@ -1,0 +1,39 @@
+name: Radar daily jobs
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 04:00 UTC = 6 AM Cairo
+  workflow_dispatch: {}    # زرار تشغيل يدوي من تبويب Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-jobs
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch jobs
+        env:
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          JSEARCH_CALLS: "5"
+        run: python scripts/fetch_jobs.py
+      - name: Commit if changed
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/jobs.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Daily jobs update $(date -u +%F)"
+            git push
+          fi

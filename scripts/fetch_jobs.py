@@ -52,7 +52,7 @@ REMOTE_OK = re.compile(r"worldwide|anywhere|global|emea|mena|middle east|africa|
 # ---------- categories (keyword -> category) ----------
 CATS = [
     ("med", r"nurs|doctor|physician|pharmac|dentist|medical|clinic|hospital|radiolog|lab tech|physio|تمريض|ممرض|طبيب|دكتور|صيدل|أسنان|مستشفى|طبي"),
-    ("it", r"software|developer|engineer.*(software|data|devops|cloud|backend|frontend|full.?stack|ml|ai)|devops|data (scien|analy|engineer)|\bit\b|network|cyber|security analyst|flutter|react|python|java|\.net|php|node|android|ios|qa |tester|sysadmin|مبرمج|مطور|برمجة|تكنولوجيا|شبكات|بيانات"),
+    ("it", r"software|developer|backend|frontend|full.?stack|devops engineer|data engineer|ml engineer|ai engineer|engineer.*(software|data|devops|cloud|backend|frontend|full.?stack|ml|ai)|devops|data (scien|analy|engineer)|\bit\b|network|cyber|security analyst|flutter|react|python|java|\.net|php|node|android|ios|qa |tester|sysadmin|مبرمج|مطور|برمجة|تكنولوجيا|شبكات|بيانات"),
     ("eng", r"engineer|mechanical|electrical|civil|architect|site|maintenance|hvac|quality control|qc|production|مهندس|هندسة|صيانة|موقع|إنتاج|جودة"),
     ("sales", r"sales|account (manager|executive)|business develop|telesales|real estate|مبيعات|بيع|تسويق عقاري|مندوب"),
     ("mkt", r"marketing|seo|social media|content|brand|media buyer|copywrit|digital|pr |تسويق|سوشيال|محتوى|ميديا"),

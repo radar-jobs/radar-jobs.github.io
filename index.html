@@ -445,7 +445,7 @@ $("joinForm").addEventListener("submit",async e=>{
 });
 
 watch();
-fetch("data/jobs.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{JOBS=d.jobs||[];META=d;applyLang()}).catch(()=>applyLang());
+fetch("data/jobs.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{JOBS=d.jobs||[];META=d;if(!JOBS.some(j=>j.country==="EG"))st.country="";applyLang()}).catch(()=>applyLang());
 applyLang();
 }
 </script>

@@ -25,8 +25,9 @@ jobs:
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
-          JOOBLE_CALLS: "3"
-          JOOBLE_HOURS: "6"   # once a day, ~8 AM Cairo
+          # Jooble key allows 100 requests/day: 8 sweeps x 10 calls = 80/day (20 spare)
+          JOOBLE_CALLS: "10"
+          JOOBLE_HOURS: ""
           JSEARCH_CALLS: "5"
           # JSearch (free plan, small quota) runs once a day at 03:00 UTC = 5 AM Cairo; free sources run every sweep
           JSEARCH_HOURS: "3"

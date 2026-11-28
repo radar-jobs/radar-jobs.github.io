@@ -265,10 +265,14 @@ def from_jooble():
     calls = int(os.getenv("JOOBLE_CALLS", "3"))
     day = NOW.timetuple().tm_yday
     others = [c for c in COUNTRY if c != "EG"]
-    plan = ["EG"] + [others[(day * 3 + NOW.hour // 3 + i) % len(others)] for i in range(max(0, calls - 1))]
+    # Egypt gets the first 3 pages every run; the rest rotate through the other Arab countries
+    eg_pages = min(3, calls)
+    slot = day * 8 + NOW.hour // 3
+    plan = [("EG", p) for p in range(1, eg_pages + 1)]
+    plan += [(others[(slot * (calls - eg_pages) + i) % len(others)], 1) for i in range(calls - eg_pages)]
     out = []
-    for code in plan:
-        body = json.dumps({"keywords": "", "location": COUNTRY[code][1], "page": "1"}).encode()
+    for code, page in plan:
+        body = json.dumps({"keywords": "", "location": COUNTRY[code][1], "page": str(page)}).encode()
         try:
             req = urllib.request.Request("https://jooble.org/api/" + urllib.parse.quote(key), data=body,
                                          headers={"User-Agent": UA, "Content-Type": "application/json"})
@@ -288,7 +292,7 @@ def from_jooble():
             if item:
                 out.append(item)
                 n += 1
-        print(f"Jooble {code}: {n}")
+        print(f"Jooble {code} p{page}: {n}")
     return out
 
 

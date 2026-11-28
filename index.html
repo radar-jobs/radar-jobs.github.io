@@ -126,6 +126,10 @@ select:focus,.field:focus{outline:none;border-color:var(--gold)}
 .more{display:flex;justify-content:center;margin-top:28px}
 .ghost{min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s}
 .ghost:hover{border-color:var(--gold)}
+.ext{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;padding:14px 16px;border:1px dashed #d6b46a55;border-radius:16px;background:#d6b46a0a;font-size:14px;color:var(--mute)}
+.ext a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .3s}
+.ext a:hover{border-color:var(--gold)}
+.ext .ic{width:15px;height:15px}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0;text-align:center}
 
 .join{position:relative;overflow:hidden}
@@ -251,6 +255,7 @@ footer p{margin:0 0 6px}
       <label><span data-t="fType">نوع الشغل</span><select id="fType"></select></label>
       <label><span data-t="fSort">الترتيب</span><select id="fSort"></select></label>
     </div>
+    <div class="ext rv" id="ext"></div>
     <div class="grid" id="grid"></div>
     <div class="more"><button class="ghost" id="more" type="button" data-t="more">اعرض أكتر</button></div>
     <p class="note" id="sampleNote" hidden data-t="sample">دي بيانات تجريبية لحد أول تحديث أوتوماتيك.</p>
@@ -295,14 +300,14 @@ ar:{brand:"رادار",navHow:"إزاي بيشتغل",navJobs:"الوظائف",n
 words:[["كل",0],["يوم.",1],["كل",0],["بلد.",1],["كل",0],["مجال.",1],["وإنت",0],["بس",0],["تقدّم.",1]],
 howT:"إزاي رادار بيشتغل",howS:"تلات خطوات بتحصل طول اليوم من غير ما تعمل أي حاجة.",s1t:"بيلف على المصادر",s1p:"كل 3 ساعات بيجمع الإعلانات الجديدة من LinkedIn ومواقع التوظيف وصفحات الشركات.",s2t:"بيرتّبها ويقسّمها",s2p:"بيشيل المكرر، ويقسّم كل وظيفة بالبلد والمدينة والمجال ونوع الشغل.",s3t:"ويوصّلك للمصدر",s3p:"تختار الوظيفة، تشوف أهم الشروط، وتقدّم من الإعلان الأصلي على طول.",
 jobsTitle:"الوظايف المتاحة دلوقتي",fCat:"المجال",fCity:"المدينة",fType:"نوع الشغل",fSort:"الترتيب",more:"اعرض أكتر",sample:"دي بيانات تجريبية لحد أول تحديث أوتوماتيك.",joinEy:"النشرة جاية قريب",joinTitle:"شخص سبقوك على الرادار",joinSub:"سجّل وقولنا مجالك وبلدك، وأول ما النشرة تبدأ هيوصلك الجديد في مجالك على الإيميل.",name:"الاسم",email:"الإيميل",country:"بلدك",field:"مجالك",consent:"موافق إن رادار يبعتلي وظايف على الإيميل، وأقدر ألغي في أي وقت.",joinBtn:"سجّلني على الرادار",fAbout:"بيجمع إعلانات التوظيف من مصادر عامة ويحوّلك للإعلان الأصلي. التقديم دايمًا بيكون من المصدر.",fUpd:"آخر تحديث",fDaily:"بيتحدّث أوتوماتيك كل 3 ساعات، ليل ونهار.",fSafe:"خلّي بالك",fSafeTxt:"مفيش شركة محترمة بتطلب منك فلوس عشان توظّفك. لو حد طلب، بلّغ عن الإعلان ومتدفعش.",
-all:"الكل",allC:"كل الدول",allCity:"كل المدن",newest:"الأحدث",az:"حسب الاسم",apply:"قدّم من المصدر",found:n=>`${n} وظيفة`,none:"مفيش نتايج بالفلاتر دي. جرّب تشيل فلتر أو تكتب كلمة تانية.",today:"النهارده",ago:d=>d===1?"امبارح":d===2?"من يومين":d<11?`من ${d} أيام`:`من ${d} يوم`,
+extT:"كمّل نفس البحث مباشرة على:",all:"الكل",allC:"كل الدول",allCity:"كل المدن",newest:"الأحدث",az:"حسب الاسم",apply:"قدّم من المصدر",found:n=>`${n} وظيفة`,none:"مفيش نتايج بالفلاتر دي. جرّب تشيل فلتر أو تكتب كلمة تانية.",today:"النهارده",ago:d=>d===1?"امبارح":d===2?"من يومين":d<11?`من ${d} أيام`:`من ${d} يوم`,
 okMsg:"تمام! اتسجّلت في رادار.",dup:"الإيميل ده متسجّل قبل كده.",bad:"اكتب اسمك وإيميل صحيح ووافق على الشرط.",fail:"حصلت مشكلة، جرّب تاني كمان شوية.",demo:"اتسجّلت (وضع تجريبي: التسجيل الحقيقي هيشتغل بعد ربط Supabase).",lang:"English",
 types:{full:"دوام كامل",part:"دوام جزئي",remote:"عن بُعد",contract:"عقد / فريلانس",intern:"تدريب"}},
 en:{brand:"Radar",navHow:"How it works",navJobs:"Jobs",navJoin:"Join",eyebrow:"Updated every 3 hours",h1a:"Every job in the Arab world.",h1b:"On one radar.",lead:"From LinkedIn, job boards and company ads across Egypt, the Gulf and North Africa — sorted by field and country, with requirements, location and the apply link.",qPh:"Accountant, civil engineer, Flutter…",find:"Search",sJobs:"open jobs",sNew:"posted today",sCountries:"countries",
 words:[["Every",0],["day.",1],["Every",0],["country.",1],["Every",0],["field.",1],["You",0],["just",0],["apply.",1]],
 howT:"How Radar works",howS:"Three steps that happen around the clock, without you lifting a finger.",s1t:"It sweeps the sources",s1p:"Every 3 hours it collects new ads from LinkedIn, job boards and company career pages.",s2t:"It sorts and organises",s2p:"Duplicates removed; every job tagged by country, city, field and job type.",s3t:"It takes you to the source",s3p:"Pick a job, see the key requirements, and apply on the original listing.",
 jobsTitle:"Open jobs right now",fCat:"Field",fCity:"City",fType:"Job type",fSort:"Sort",more:"Show more",sample:"Sample data until the first automatic update.",joinEy:"Newsletter coming soon",joinTitle:"people are already on the radar",joinSub:"Tell us your field and country. Once the newsletter starts, new openings in your field land in your inbox.",name:"Name",email:"Email",country:"Your country",field:"Your field",consent:"I agree to receive job emails from Radar and can unsubscribe anytime.",joinBtn:"Put me on the radar",fAbout:"Radar collects job ads from public sources and sends you to the original listing. Always apply at the source.",fUpd:"Last update",fDaily:"Updates automatically every 3 hours, day and night.",fSafe:"Stay safe",fSafeTxt:"No legitimate employer asks you to pay to get hired. If someone does, report the ad and don't pay.",
-all:"All",allC:"All countries",allCity:"All cities",newest:"Newest",az:"By title",apply:"Apply at source",found:n=>`${n} jobs`,none:"No results with these filters. Remove a filter or try another word.",today:"Today",ago:d=>d===1?"Yesterday":`${d} days ago`,
+extT:"Continue the same search directly on:",all:"All",allC:"All countries",allCity:"All cities",newest:"Newest",az:"By title",apply:"Apply at source",found:n=>`${n} jobs`,none:"No results with these filters. Remove a filter or try another word.",today:"Today",ago:d=>d===1?"Yesterday":`${d} days ago`,
 okMsg:"Done! You're on the radar.",dup:"This email is already registered.",bad:"Enter your name, a valid email and tick the consent box.",fail:"Something went wrong, please try again shortly.",demo:"Registered (demo mode: real sign-ups start once Supabase is connected).",lang:"العربية",
 types:{full:"Full-time",part:"Part-time",remote:"Remote",contract:"Contract / Freelance",intern:"Internship"}}};
 const COUNTRIES={EG:["مصر","Egypt"],SA:["السعودية","Saudi Arabia"],AE:["الإمارات","UAE"],KW:["الكويت","Kuwait"],QA:["قطر","Qatar"],BH:["البحرين","Bahrain"],OM:["عُمان","Oman"],JO:["الأردن","Jordan"],LB:["لبنان","Lebanon"],IQ:["العراق","Iraq"],MA:["المغرب","Morocco"],TN:["تونس","Tunisia"],DZ:["الجزائر","Algeria"],LY:["ليبيا","Libya"],SD:["السودان","Sudan"],PS:["فلسطين","Palestine"],REMOTE:["عن بُعد","Remote"]};
@@ -380,10 +385,21 @@ function card(j,i){
 ${req?`<ul class="req">${req}</ul>`:""}
 <a class="apply" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener nofollow">${esc(L().apply)}<svg class="ic flip"><use href="#i-arrow"/></svg></a></article>`;
 }
+const EN_CAT={it:"software developer",eng:"engineer",med:"nurse",sales:"sales",mkt:"marketing",fin:"accountant",hr:"human resources",edu:"teacher",admin:"administrative",cs:"customer service",design:"designer",log:"logistics",hosp:"hospitality",legal:"lawyer",other:""};
+function renderExt(){
+  const c=st.country&&st.country!=="REMOTE"?COUNTRIES[st.country][1]:(st.country==="REMOTE"?"":"Egypt");
+  const loc=[st.city,c].filter(Boolean).join(", ");
+  const kw=(st.q||EN_CAT[st.cat]||"").trim();
+  const e=encodeURIComponent;
+  const li=`https://www.linkedin.com/jobs/search/?keywords=${e(kw)}&location=${e(loc||"Middle East")}${st.country==="REMOTE"?"&f_WT=2":""}`;
+  const wz=`https://wuzzuf.net/search/jobs/?q=${e(kw)}${c?`&filters%5Bcountry%5D%5B0%5D=${e(c)}`:""}`;
+  const bt=`https://www.bayt.com/en/international/jobs/${kw?e(kw.replace(/\s+/g,"-"))+"-jobs/":""}`;
+  $("ext").innerHTML=`<span>${esc(L().extT)}</span>`+[["LinkedIn",li],["Wuzzuf",wz],["Bayt",bt]].map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}<svg class="ic flip"><use href="#i-arrow"/></svg></a>`).join("");
+}
 function renderJobs(){
   const r=filtered();$("count").textContent=L().found(fmt(r.length));
   $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty">${esc(L().none)}</div>`;
-  $("more").parentElement.hidden=r.length<=shown;watch();
+  $("more").parentElement.hidden=r.length<=shown;renderExt();watch();
 }
 function renderStats(){
   countTo($("sJobs"),JOBS.length);

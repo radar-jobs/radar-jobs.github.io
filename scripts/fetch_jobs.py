@@ -175,6 +175,12 @@ def from_jsearch():
     if not key:
         print("JSearch: no RAPIDAPI_KEY, skipped")
         return []
+    hours = {int(h) for h in os.getenv("JSEARCH_HOURS", "").split(",") if h.strip().isdigit()}
+    forced = os.getenv("FORCE_JSEARCH", "").lower() == "true"
+    # scheduled runs can start late, so accept the 3-hour window after each chosen hour
+    if hours and not any(0 <= (NOW.hour - h) % 24 < 3 for h in hours) and not forced:
+        print(f"JSearch: not scheduled at {NOW.hour:02d}:00 UTC (quota saver), skipped")
+        return []
     out = []
     for code, query in jsearch_plan():
         qs = urllib.parse.urlencode({"query": query, "page": 1, "num_pages": 1,

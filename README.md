@@ -10,7 +10,7 @@
 | `config.js` | بيانات Supabase للتسجيل والعدّاد |
 | `data/jobs.json` | الوظايف (فيه بيانات تجريبية لحد أول تشغيل) |
 | `scripts/fetch_jobs.py` | السكربت اللي بيجيب الوظايف كل يوم |
-| `.github/workflows/daily-jobs.yml` | بيشغّل السكربت كل يوم الساعة 6 الصبح بتوقيت القاهرة |
+| `.github/workflows/daily-jobs.yml` | بيشغّل السكربت كل 3 ساعات |
 | `supabase.sql` | جدول المسجلين والعدّاد |
 
 ## التشغيل خطوة بخطوة
@@ -30,12 +30,12 @@ Settings ← Actions ← General ← Workflow permissions ← *Read and write pe
 - انسخ الـ `X-RapidAPI-Key`.
 - في الـ repo: Settings ← Secrets and variables ← Actions ← New repository secret
   الاسم: `RAPIDAPI_KEY`، والقيمة: المفتاح.
-- السكربت بيعمل 5 طلبات بس في اليوم: مصر كل يوم، وبعدها دول عربية بالتناوب، عشان يفضل جوه الحصة المجانية.
+- البحث بيلف كل 3 ساعات على المصادر المجانية. أما JSearch فبيشتغل مرة واحدة في اليوم (5 الصبح بتوقيت القاهرة، 5 طلبات) عشان يفضل جوه الحصة المجانية. لو حصتك أكبر، زوّد الساعات في `JSEARCH_HOURS` (مثلاً `3,15`).
   لو حصتك أكبر، زوّد `JSEARCH_CALLS` في ملف الـ workflow.
 - من غير المفتاح، الموقع برضه هيشتغل بوظايف «عن بُعد» من Remotive وJobicy (دول مش محتاجين مفتاح).
 
 **5) جرّب التحديث فورًا**
-Actions ← *Radar daily jobs* ← Run workflow. بعد دقيقتين البيانات التجريبية هتتشال والوظايف الحقيقية هتنزل.
+Actions ← *Radar jobs sweep* ← Run workflow. بعد دقيقتين البيانات التجريبية هتتشال والوظايف الحقيقية هتنزل.
 
 **6) التسجيل والعدّاد (Supabase مجاني)**
 - اعمل مشروع في supabase.com.

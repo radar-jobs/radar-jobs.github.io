@@ -1,8 +1,8 @@
-name: Radar daily jobs
+name: Radar jobs sweep (every 3 hours)
 
 on:
   schedule:
-    - cron: "0 4 * * *"   # 04:00 UTC = 6 AM Cairo
+    - cron: "0 */3 * * *"   # every 3 hours (UTC 00,03,06…), Cairo = +2
   workflow_dispatch: {}    # زرار تشغيل يدوي من تبويب Actions
 
 permissions:
@@ -25,6 +25,9 @@ jobs:
         env:
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
           JSEARCH_CALLS: "5"
+          # JSearch (free plan, small quota) runs once a day at 03:00 UTC = 5 AM Cairo; free sources run every sweep
+          JSEARCH_HOURS: "3"
+          FORCE_JSEARCH: ${{ github.event_name == 'workflow_dispatch' }}
         run: python scripts/fetch_jobs.py
       - name: Commit if changed
         run: |
@@ -34,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Daily jobs update $(date -u +%F)"
+            git commit -m "Jobs sweep $(date -u +'%F %H:%M') UTC"
             git push
           fi

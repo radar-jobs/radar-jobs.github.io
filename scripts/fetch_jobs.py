@@ -263,6 +263,9 @@ def from_jooble():
         print(f"Jooble: not scheduled at {NOW.hour:02d}:00 UTC (quota saver), skipped")
         return []
     calls = int(os.getenv("JOOBLE_CALLS", "3"))
+    if calls <= 0:
+        print("Jooble: paused (JOOBLE_CALLS=0)")
+        return []
     day = NOW.timetuple().tm_yday
     others = [c for c in COUNTRY if c != "EG"]
     # Egypt gets the first 3 pages every run; the rest rotate through the other Arab countries

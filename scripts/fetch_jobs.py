@@ -7,7 +7,7 @@ Sources (all free):
      Free RapidAPI plan. Needs secret RAPIDAPI_KEY. Skipped if missing.
   2) Remotive public API   — remote jobs open to MENA / worldwide (no key).
   3) Jobicy public API     — remote jobs open to MENA / EMEA / worldwide (no key).
-  4) Jooble REST API       — free key (no card) from jooble.org/api/about. Needs secret JOOBLE_KEY.
+  4) Jooble REST API       — free key per country site (eg./sa./ae.jooble.org/api/about). Secrets JOOBLE_KEY_EG, ...
 
 Writes data/jobs.json. Keeps only short facts + link to the original ad
 (no full descriptions are copied). Standard library only.
@@ -251,54 +251,45 @@ def from_jobicy():
     return out
 
 
-# ---------- source 4: Jooble ----------
+# ---------- source 4: Jooble (one key per country site) ----------
+# Jooble keys are tied to a country site: a key from jooble.org only searches the USA.
+# Request keys at eg.jooble.org/api/about, sa.jooble.org/api/about, ae.jooble.org/api/about ...
+# and store them as secrets JOOBLE_KEY_EG, JOOBLE_KEY_SA, JOOBLE_KEY_AE ...
+JOOBLE_SITES = ["EG", "SA", "AE", "KW", "QA", "BH", "OM", "MA"]
+
+
 def from_jooble():
-    key = os.getenv("JOOBLE_KEY", "").strip()
-    if not key:
-        print("Jooble: no JOOBLE_KEY, skipped")
+    keys = {c: os.getenv(f"JOOBLE_KEY_{c}", "").strip() for c in JOOBLE_SITES}
+    keys = {c: k for c, k in keys.items() if k}
+    if not keys:
+        print("Jooble: no country keys (JOOBLE_KEY_EG, ...), skipped")
         return []
-    hours = {int(h) for h in os.getenv("JOOBLE_HOURS", "").split(",") if h.strip().isdigit()}
-    forced = os.getenv("FORCE_JSEARCH", "").lower() == "true"
-    if hours and not any(0 <= (NOW.hour - h) % 24 < 3 for h in hours) and not forced:
-        print(f"Jooble: not scheduled at {NOW.hour:02d}:00 UTC (quota saver), skipped")
-        return []
-    calls = int(os.getenv("JOOBLE_CALLS", "3"))
-    if calls <= 0:
-        print("Jooble: paused (JOOBLE_CALLS=0)")
-        return []
-    day = NOW.timetuple().tm_yday
-    others = [c for c in COUNTRY if c != "EG"]
-    # Egypt gets the first 3 pages every run; the rest rotate through the other Arab countries
-    eg_pages = min(3, calls)
-    slot = day * 8 + NOW.hour // 3
-    plan = [("EG", p) for p in range(1, eg_pages + 1)]
-    plan += [(others[(slot * (calls - eg_pages) + i) % len(others)], 1) for i in range(calls - eg_pages)]
+    pages = int(os.getenv("JOOBLE_PAGES", "2"))
     out = []
-    for code, page in plan:
-        body = json.dumps({"keywords": "", "location": "", "page": str(page)}).encode()
-        try:
-            host = f"{code.lower()}.jooble.org"  # each country has its own Jooble site
-            req = urllib.request.Request(f"https://{host}/api/" + urllib.parse.quote(key), data=body,
-                                         headers={"User-Agent": UA, "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                d = json.loads(r.read().decode("utf-8"))
-        except Exception as e:
-            print(f"Jooble error for {code}: {e}", file=sys.stderr)
-            continue
-        n = 0
-        for j in d.get("jobs") or []:
-            loc = j.get("location") or ""
-            if re.search(r",\s*[A-Z]{2}$", loc):  # "Egypt, AR" / "Lebanon, PA" = US towns, skip
-                continue
-            ctry = country_from_text(loc) or code
-            city = loc.split(",")[0].strip() if loc else ""
-            item = make(j.get("title"), j.get("company"), ctry, city, [], https(j.get("link")),
-                        j.get("source") or "Jooble", j.get("updated"), job_type(j.get("type")),
-                        clean(j.get("snippet"), 300))
-            if item:
-                out.append(item)
-                n += 1
-        print(f"Jooble {code} p{page}: {n} (of {len(d.get('jobs') or [])}, total {d.get('totalCount')})")
+    for code, key in keys.items():
+        for page in range(1, pages + 1):
+            body = json.dumps({"keywords": "", "location": "", "page": str(page)}).encode()
+            try:
+                req = urllib.request.Request(f"https://{code.lower()}.jooble.org/api/" + urllib.parse.quote(key),
+                                             data=body, headers={"User-Agent": UA, "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+            except Exception as e:
+                print(f"Jooble error for {code}: {e}", file=sys.stderr)
+                break
+            n = 0
+            for j in d.get("jobs") or []:
+                loc = j.get("location") or ""
+                if re.search(r",\s*[A-Z]{2}$", loc):  # US-style "Town, ST" -> not ours
+                    continue
+                city = loc.split(",")[0].strip() if loc else ""
+                item = make(j.get("title"), j.get("company"), code, city, [], https(j.get("link")),
+                            j.get("source") or "Jooble", j.get("updated"), job_type(j.get("type")),
+                            clean(j.get("snippet"), 300))
+                if item:
+                    out.append(item)
+                    n += 1
+            print(f"Jooble {code} p{page}: {n}")
     return out
 
 

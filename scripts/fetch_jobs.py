@@ -52,9 +52,10 @@ REMOTE_OK = re.compile(r"worldwide|anywhere|global|emea|mena|middle east|africa|
 
 # ---------- categories (keyword -> category) ----------
 CATS = [
+    ("hosp", r"f&b|food and beverage|kitchen|laundry|housekeep|chef|cook|waiter|barista|hotel|restaurant|front desk|reception.*hotel|housekeep|شيف|مطعم|فندق|كاشير"),
     ("med", r"nurs|doctor|physician|pharmac|dentist|medical|clinic|hospital|radiolog|lab tech|physio|تمريض|ممرض|طبيب|دكتور|صيدل|أسنان|مستشفى|طبي"),
     ("it", r"software|developer|backend|frontend|full.?stack|devops engineer|data engineer|ml engineer|ai engineer|engineer.*(software|data|devops|cloud|backend|frontend|full.?stack|ml|ai)|devops|data (scien|analy|engineer)|\bit\b|network|cyber|security analyst|flutter|react|python|java|\.net|php|node|android|ios|qa |tester|sysadmin|مبرمج|مطور|برمجة|تكنولوجيا|شبكات|بيانات"),
-    ("eng", r"engineer|mechanical|electrical|civil|architect|site|maintenance|hvac|quality control|qc|production|مهندس|هندسة|صيانة|موقع|إنتاج|جودة"),
+    ("eng", r"hse|safety|firefight|technician|engineer|mechanical|electrical|civil|architect|site|maintenance|hvac|quality control|qc|production|مهندس|هندسة|صيانة|موقع|إنتاج|جودة"),
     ("sales", r"sales|account (manager|executive)|business develop|telesales|real estate|مبيعات|بيع|تسويق عقاري|مندوب"),
     ("mkt", r"marketing|seo|social media|content|brand|media buyer|copywrit|digital|pr |تسويق|سوشيال|محتوى|ميديا"),
     ("fin", r"account(ant|ing)|finance|financial|audit|tax|treasury|payroll|bank|credit|محاسب|مالي|مراجع|ضرائب|بنك"),
@@ -63,7 +64,6 @@ CATS = [
     ("cs", r"customer (service|support|care|success)|call center|contact center|support agent|خدمة عملاء|كول سنتر|دعم"),
     ("design", r"design|ui|ux|graphic|motion|illustrat|video edit|مصمم|تصميم|جرافيك|مونتاج"),
     ("log", r"logistic|supply chain|procure|purchas|warehouse|driver|delivery|shipping|import|export|لوجست|مشتريات|مخازن|سائق|شحن"),
-    ("hosp", r"chef|cook|waiter|barista|hotel|restaurant|front desk|reception.*hotel|housekeep|شيف|مطعم|فندق|كاشير"),
     ("admin", r"admin|secretary|office manager|assistant|receptionist|data entry|coordinator|سكرتير|إداري|مساعد|استقبال|إدخال بيانات"),
 ]
 CATS = [(c, re.compile(p, re.I)) for c, p in CATS]
@@ -136,8 +136,15 @@ def iso(d):
         return NOW.isoformat()
 
 
+CITY_FIX = {"cairo governorate": "Cairo", "giza governorate": "Giza", "alexandria governorate": "Alexandria"}
+
+
 def make(title, company, country, city, req, url, source, posted, typ, extra=""):
     title, company = clean(title, 110), clean(company, 80)
+    c = (city or "").strip()
+    if c.lower() in ("egypt", "remote", "مصر") or (country in COUNTRY and c.lower() == COUNTRY[country][1].lower()):
+        c = ""
+    city = CITY_FIX.get(c.lower(), c)
     if not title or not https(url):
         return None
     return {

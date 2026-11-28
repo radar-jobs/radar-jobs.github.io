@@ -1,8 +1,8 @@
 // إعدادات رادار — Radar settings
-// بعد ما تعمل مشروع Supabase مجاني، حط هنا الـ Project URL والـ anon public key
-// (الـ anon key مصمم إنه يبقى علني، والجدول محمي بـ RLS فمحدش يقدر يقرا الإيميلات).
+// Supabase project "radar". The publishable key is designed to be public;
+// the subscribers table is protected by RLS (visitors can only insert, never read).
 window.RADAR_CONFIG = {
-  supabaseUrl: "",        // مثال: "https://abcd1234.supabase.co"
-  supabaseAnonKey: "",    // مثال: "eyJhbGciOi..."
-  demoBase: 0             // رقم بداية للعدّاد في الوضع التجريبي بس
+  supabaseUrl: "https://usefszedszvumdbtetmv.supabase.co",
+  supabaseAnonKey: "sb_publishable_jqGKYxNKiVcocBOAP2JxbA_dAAPaiEU",
+  demoBase: 0
 };

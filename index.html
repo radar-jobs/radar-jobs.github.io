@@ -149,7 +149,7 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.join .wrap{grid-template-columns:1fr}}
 @media(max-width:600px){.links a{display:none}.row2{grid-template-columns:1fr}.search{flex-wrap:wrap}.search input{flex-basis:60%}.search .btn{width:100%}.words{height:200vh}}
 </style>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -422,7 +422,7 @@ $("more").addEventListener("click",()=>{shown+=24;renderJobs()});
 $("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";store.set("radar-lang",lang);applyLang()});
 
 const CFG=window.RADAR_CONFIG||{};const SB=CFG.supabaseUrl&&CFG.supabaseAnonKey;
-const sbH=()=>({"apikey":CFG.supabaseAnonKey,"Authorization":"Bearer "+CFG.supabaseAnonKey,"Content-Type":"application/json"});
+const sbH=()=>({"apikey":CFG.supabaseAnonKey,...(CFG.supabaseAnonKey.startsWith("eyJ")?{"Authorization":"Bearer "+CFG.supabaseAnonKey}:{}),"Content-Type":"application/json"});
 let demoCount=Number(store.get("radar-demo-count")||0);
 const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadCount();cIO.disconnect()}}),{threshold:.4});cIO.observe($("counter"));
 async function loadCount(){

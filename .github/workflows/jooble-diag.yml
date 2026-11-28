@@ -1,0 +1,23 @@
+name: jooble-diag
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.JOOBLE_KEY }}
+          KEG: ${{ secrets.JOOBLE_KEY_EG }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          for name in ("K","KEG"):
+              k=os.environ.get(name,"")
+              if not k: print(name,"empty"); continue
+              for host,body in [("eg.jooble.org",{"keywords":"محاسب","location":"القاهرة"}),("eg.jooble.org",{"keywords":"accountant","location":"Cairo"}),("jooble.org",{"keywords":"accountant","location":"Cairo"})]:
+                  try:
+                      r=urllib.request.urlopen(urllib.request.Request(f"https://{host}/api/{k}",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"}),timeout=30)
+                      d=json.loads(r.read()); js=d.get("jobs") or []
+                      print(name,host,body["keywords"],"OK total",d.get("totalCount"),[(j.get("title"),j.get("location")) for j in js[:2]])
+                  except Exception as e:
+                      print(name,host,body["keywords"],"ERR",e,getattr(e,"read",lambda:b"")()[:120])
+          PY

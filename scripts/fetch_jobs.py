@@ -257,6 +257,11 @@ def from_jooble():
     if not key:
         print("Jooble: no JOOBLE_KEY, skipped")
         return []
+    hours = {int(h) for h in os.getenv("JOOBLE_HOURS", "").split(",") if h.strip().isdigit()}
+    forced = os.getenv("FORCE_JSEARCH", "").lower() == "true"
+    if hours and not any(0 <= (NOW.hour - h) % 24 < 3 for h in hours) and not forced:
+        print(f"Jooble: not scheduled at {NOW.hour:02d}:00 UTC (quota saver), skipped")
+        return []
     calls = int(os.getenv("JOOBLE_CALLS", "3"))
     day = NOW.timetuple().tm_yday
     others = [c for c in COUNTRY if c != "EG"]

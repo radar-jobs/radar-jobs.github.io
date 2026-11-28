@@ -268,7 +268,7 @@ def from_jooble():
                 continue
             try:
                 req = urllib.request.Request(f"https://{c.lower()}.jooble.org/api/" + urllib.parse.quote(generic),
-                                             data=b'{"keywords":"","page":"1"}',
+                                             data=b'{"keywords":"accountant","location":"","page":"1"}',
                                              headers={"User-Agent": UA, "Content-Type": "application/json"})
                 urllib.request.urlopen(req, timeout=30).read()
                 print(f"Jooble: JOOBLE_KEY works on {c.lower()}.jooble.org")
@@ -279,19 +279,27 @@ def from_jooble():
     if not keys:
         print("Jooble: no country keys (JOOBLE_KEY_EG, ...), skipped")
         return []
-    pages = int(os.getenv("JOOBLE_PAGES", "2"))
+    # Jooble needs a keyword, so each sweep rotates through common job searches (English works best)
+    words = ["accountant", "engineer", "sales", "developer", "nurse", "marketing", "customer service",
+             "human resources", "teacher", "designer", "pharmacist", "doctor", "driver", "admin",
+             "data", "logistics", "civil engineer", "receptionist", "chef", "cashier", "it support",
+             "graphic designer", "call center", "secretary", "supervisor", "technician", "lawyer",
+             "architect", "warehouse", "electrician"]
+    calls = int(os.getenv("JOOBLE_CALLS", "10"))
+    slot = NOW.timetuple().tm_yday * 8 + NOW.hour // 3
     out = []
     for code, key in keys.items():
-        for page in range(1, pages + 1):
-            body = json.dumps({"keywords": "", "location": "", "page": str(page)}).encode()
+        for i in range(calls):
+            kw = words[(slot * calls + i) % len(words)]
+            body = json.dumps({"keywords": kw, "location": "", "page": "1"}).encode()
             try:
                 req = urllib.request.Request(f"https://{code.lower()}.jooble.org/api/" + urllib.parse.quote(key),
                                              data=body, headers={"User-Agent": UA, "Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=40) as r:
                     d = json.loads(r.read().decode("utf-8"))
             except Exception as e:
-                print(f"Jooble error for {code}: {e}", file=sys.stderr)
-                break
+                print(f"Jooble error for {code} '{kw}': {e}", file=sys.stderr)
+                continue
             n = 0
             for j in d.get("jobs") or []:
                 loc = j.get("location") or ""
@@ -304,7 +312,7 @@ def from_jooble():
                 if item:
                     out.append(item)
                     n += 1
-            print(f"Jooble {code} p{page}: {n}")
+            print(f"Jooble {code} '{kw}': {n}")
     return out
 
 

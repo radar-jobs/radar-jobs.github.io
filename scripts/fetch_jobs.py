@@ -52,6 +52,7 @@ REMOTE_OK = re.compile(r"worldwide|anywhere|global|emea|mena|middle east|africa|
 
 # ---------- categories (keyword -> category) ----------
 CATS = [
+    ("legal", r"lawyer|legal|counsel|attorney|paralegal|محامي|قانوني"),
     ("hosp", r"f&b|food and beverage|kitchen|laundry|housekeep|chef|cook|waiter|barista|hotel|restaurant|front desk|reception.*hotel|housekeep|شيف|مطعم|فندق|كاشير"),
     ("med", r"nurs|doctor|physician|pharmac|dentist|medical|clinic|hospital|radiolog|lab tech|physio|تمريض|ممرض|طبيب|دكتور|صيدل|أسنان|مستشفى|طبي"),
     ("it", r"software|developer|backend|frontend|full.?stack|devops engineer|data engineer|ml engineer|ai engineer|engineer.*(software|data|devops|cloud|backend|frontend|full.?stack|ml|ai)|devops|data (scien|analy|engineer)|\bit\b|network|cyber|security analyst|flutter|react|python|java|\.net|php|node|android|ios|qa |tester|sysadmin|مبرمج|مطور|برمجة|تكنولوجيا|شبكات|بيانات"),

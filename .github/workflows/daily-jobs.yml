@@ -2,7 +2,7 @@ name: Radar jobs sweep (every 3 hours)
 
 on:
   schedule:
-    - cron: "0 */3 * * *"   # every 3 hours (UTC 00,03,06…), Cairo = +2
+    - cron: "17 */3 * * *"   # every 3 hours at :17 (off-peak minute; :00 runs get dropped under load)
   workflow_dispatch: {}    # زرار تشغيل يدوي من تبويب Actions
 
 permissions:
